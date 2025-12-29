@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Tanisha 💖</title>
+
+<style>
+  body {
+    margin: 0;
+    background: black;
+    color: white;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+  }
+
+  #message {
+    position: absolute;
+    left: 30px;
+    top: 20%;
+    font-size: 20px;
+    line-height: 1.8;
+    text-align: left;
+    z-index: 10;
+  }
+
+  canvas {
+    display: block;
+    margin: auto;
+  }
+</style>
+</head>
+
+<body>
+
+<div id="message">
+  Hey Tanisha 💕<br>
+  Happy Birthday 🎂✨<br>
+  May God bless you always 🌸<br>
+  Stay happy and smiling 💖<br>
+  This surprise is just for you 💝
+</div>
+
+<canvas id="canvas"></canvas>
+
+<script>
+const canvas = document.getElementById("canvas");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+function heart(x, y, size, color) {
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.moveTo(x, y);
+  ctx.bezierCurveTo(x - size, y - size, x - 2 * size, y + size, x, y + 2 * size);
+  ctx.bezierCurveTo(x + 2 * size, y + size, x + size, y - size, x, y);
+  ctx.fill();
+}
+
+function randomColor() {
+  const colors = ["#ff4d6d", "#ff85a1", "#ffc8dd", "#ffd166"];
+  return colors[Math.floor(Math.random() * colors.length)];
+}
+
+// Animation variables
+let leaves = [];
+let animationStep = 0;
+
+function drawHeartTree() {
+  const cx = canvas.width * 0.5;
+  const cy = canvas.height * 0.5;
+
+  // Draw trunk
+  ctx.fillStyle = "#ffb3c6";
+  ctx.fillRect(cx - 10, cy + 80, 20, 150);
+}
+
+// Function to animate the leaves gradually
+function animateLeaves() {
+  if (animationStep < 100) {
+    animationStep++;
+    for (let i = 0; i < 5; i++) {
+      const angle = Math.random() * Math.PI * 2;
+      const radius = Math.random() * 130;
+      const x = canvas.width * 0.5 + radius * Math.cos(angle);
+      const y = canvas.height * 0.5 + radius * Math.sin(angle);
+      leaves.push({ x, y });
+    }
+  }
+
+  // Draw the leaves
+  leaves.forEach((leaf, index) => {
+    heart(leaf.x, leaf.y, 6, randomColor());
+  });
+
+  // Clear leaves that are off the screen
+  leaves = leaves.filter(leaf => leaf.x < canvas.width && leaf.y < canvas.height);
+
+  // Continue the animation
+  requestAnimationFrame(animateLeaves);
+}
+
+// Initial drawing
+drawHeartTree();
+animateLeaves();
+
+// Helper function to draw the heart shape
+function heart(x, y, size, color) {
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.moveTo(x, y);
+  ctx.bezierCurveTo(x - size, y - size, x - 2 * size, y + size, x, y + 2 * size);
+  ctx.bezierCurveTo(x + 2 * size, y + size, x + size, y - size, x, y);
+  ctx.fill();
+}
+</script>
+
+</body>
+</html>
